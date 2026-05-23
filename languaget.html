@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PolyglotteAcademy - Chinese HSK, IELTS, TOEFL, German A1-C2</title>
+<style>
+  :root {
+    --primary: #2563EB;      /* Blue for trust/language */
+    --primary-dark: #1E40AF;
+    --accent: #F59E0B;       /* Gold for achievement */
+    --bg: #F9FAFB;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  }
+
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+  body {background: var(--bg); color: var(--text); line-height: 1.6;}
+  a {text-decoration: none; color: inherit;}
+  .container {width: 90%; max-width: 1200px; margin: 0 auto;}
+
+  /* Navbar */
+  header {background: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100;}
+  nav {display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;}
+  .logo {font-size: 1.5rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 0.5rem;}
+  .nav-links {display: flex; gap: 2rem; list-style: none; align-items: center;}
+  .nav-links a:hover {color: var(--primary);}
+  .btn {padding: 0.6rem 1.2rem; border-radius: var(--radius); border: none; cursor: pointer; font-weight: 600; transition: 0.2s;}
+  .btn-primary {background: var(--primary); color: var(--white);}
+  .btn-primary:hover {background: var(--primary-dark);}
+  .btn-outline {background: transparent; border: 2px solid var(--primary); color: var(--primary);}
+  .btn-outline:hover {background: var(--primary); color: var(--white);}
+  .menu-toggle {display: none; font-size: 1.5rem; cursor: pointer;}
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white); padding: 5rem 0; text-align: center;
+  }
+  .hero h1 {font-size: 2.8rem; margin-bottom: 1rem;}
+  .hero p {font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; max-width: 700px; margin-inline: auto;}
+  .hero .btn {margin: 0 0.5rem;}
+  .hero-tags {display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;}
+  .tag {background: rgba(255,255,255,0.2); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem;}
+
+  /* Section */
+  section {padding: 4rem 0;}
+  .section-title {text-align: center; font-size: 2rem; margin-bottom: 1rem;}
+  .section-subtitle {text-align: center; color: var(--muted); margin-bottom: 3rem;}
+
+  /* Filter */
+  .filter-tabs {display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem; flex-wrap: wrap;}
+  .filter-tab {padding: 0.6rem 1.5rem; border: 2px solid var(--primary); border-radius: 20px; cursor: pointer; font-weight: 600; color: var(--primary);}
+  .filter-tab.active {background: var(--primary); color: var(--white);}
+
+  /* Courses Grid */
+  .courses-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;}
+  .course-card {
+    background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    transition: transform 0.2s; border-top: 4px solid var(--primary);
+  }
+  .course-card:hover {transform: translateY(-5px);}
+  .course-header {padding: 1rem 1.5rem; background: var(--bg); display: flex; justify-content: space-between; align-items: center;}
+  .level-badge {
+    background: var(--accent); color: var(--white); padding: 0.3rem 0.8rem; border-radius: 6px;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .flag {font-size: 1.5rem;}
+  .course-body {padding: 1.5rem;}
+  .course-body h3 {margin-bottom: 0.5rem; color: var(--primary);}
+  .course-meta {display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; margin: 1rem 0;}
+  .price {color: var(--accent); font-weight: 700; font-size: 1.2rem;}
+
+  /* Instructors */
+  .instructors {background: var(--white);}
+  .instructors-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem;}
+  .instructor-card {text-align: center;}
+  .avatar {
+    width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent));
+    margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: var(--white);
+    font-size: 2rem; font-weight: 700;
+  }
+  .lang-specialty {color: var(--primary); font-weight: 600; font-size: 0.9rem;}
+
+  /* CTA */
+  .cta {
+    background: var(--primary); color: var(--white); text-align: center; padding: 3rem 0; border-radius: var(--radius);
+  }
+
+  /* Footer */
+  footer {background: var(--text); color: var(--muted); padding: 2rem 0; text-align: center; margin-top: 4rem;}
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; width: 100%;
+      background: var(--white); flex-direction: column; padding: 1rem; box-shadow: var(--shadow);
+    }
+    .nav-links.active {display: flex;}
+    .menu-toggle {display: block;}
+    .hero h1 {font-size: 2rem;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">🌍 PolyglotteAcademy</a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#instructors">Teachers</a></li>
+          <li><a href="#test-prep">Test Prep</a></li>
+          <li><a href="#" class="btn btn-outline">Login</a></li>
+          <li><a href="#" class="btn btn-primary">Free Trial</a></li>
+        </ul>
+        <div class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">☰</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Master Any Language. Pass Any Test.</h1>
+      <p>Expert-led courses for Chinese HSK, English IELTS & TOEFL, and German A1 to C2. Live classes, mock exams, and 1-on-1 coaching.</p>
+      <a href="#courses" class="btn btn-primary">Start Learning</a>
+      <a href="#" class="btn btn-outline" style="background: var(--white); color: var(--primary);">Book Placement Test</a>
+      <div class="hero-tags">
+        <span class="tag">🇨🇳 HSK 1-6</span>
+        <span class="tag">🇬🇧 IELTS & TOEFL</span>
+        <span class="tag">🇩🇪 German A1-C2</span>
+        <span class="tag">🎯 Band 7+ Guaranteed</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses">
+    <div class="container">
+      <h2 class="section-title">Language Courses</h2>
+      <p class="section-subtitle">Choose your language and level. All courses include speaking practice + mock tests.</p>
+      
+      <div class="filter-tabs">
+        <div class="filter-tab active">All Languages</div>
+        <div class="filter-tab">🇨🇳 Chinese HSK</div>
+        <div class="filter-tab">🇬🇧 English</div>
+        <div class="filter-tab">🇩🇪 German</div>
+      </div>
+
+      <div class="courses-grid">
+        
+        <!-- Chinese HSK -->
+        <div class="course-card">
+          <div class="course-header">
+            <span class="flag">🇨🇳</span>
+            <span class="level-badge">HSK 3-4</span>
+          </div>
+          <div class="course-body">
+            <h3>Chinese HSK Intensive</h3>
+            <p>Master 1200+ words. Focus on listening, reading, writing for HSK 3 & 4 certification. 8-week program.</p>
+            <div class="course-meta">
+              <span>8 Weeks</span>
+              <span>Live + Recorded</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="price">$89</span>
+              <a href="#" class="btn btn-primary">Enroll</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-header">
+            <span class="flag">🇨🇳</span>
+            <span class="level-badge">HSK 5-6</span>
+          </div>
+          <div class="course-body">
+            <h3>HSK Advanced + Business Chinese</h3>
+            <p>For university/work in China. 2500+ words, advanced grammar, mock HSK 5/6 exams.</p>
+            <div class="course-meta">
+              <span>12 Weeks</span>
+              <span>1-on-1 Available</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="price">$149</span>
+              <a href="#" class="btn btn-primary">Enroll</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- English IELTS/TOEFL -->
+        <div class="course-card">
+          <div class="course-header">
+            <span class="flag">🇬🇧</span>
+            <span class="level-badge">IELTS 6.5+</span>
+          </div>
+          <div class="course-body">
+            <h3>IELTS Academic Band 7+</h3>
+            <p>Complete IELTS prep: Speaking, Writing Task 1&2, Reading, Listening. 20+ mock tests included.</p>
+            <div class="course-meta">
+              <span>10 Weeks</span>
+              <span>Band 7 Guarantee</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="price">$129</span>
+              <a href="#" class="btn btn-primary">Enroll</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-header">
+            <span class="flag">🇺🇸</span>
+            <span class="level-badge">TOEFL 100+</span>
+          </div>
+          <div class="course-body">
+            <h3>TOEFL iBT Mastery</h3>
+            <p>US university admission prep. Integrated speaking/writing, ETS-style practice tests, score review.</p>
+            <div class="course-meta">
+              <span>8 Weeks</span>
+              <span>Score 100+ Target</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="price">$119</span>
+              <a href="#" class="btn btn-primary">Enroll</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- German A1-C2 -->
+        <div class="course-card">
+          <div class="course-header">
+            <span class="flag">🇩🇪</span>
+            <span class="level-badge">A1-A2</span>
+          </div>
+          <div class="course-body">
+            <h3>German Beginner A1-A2</h3>
+            <p>Goethe-Institut aligned. Basics, daily conversation, grammar. Prep for A1/A2 Zertifikat exam.</p>
+            <div class="course-meta">
+              <span>12 Weeks</span>
+              <span>Goethe Exam Prep</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="price">$99</span>
+              <a href="#" class="btn btn-primary">Enroll</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-header">
+            <span class="flag">🇩🇪</span>
+            <span class="level-badge">B1-C2</span>
+          </div>
+          <div class="course-body">
+            <h3>German Advanced B1-C2</h3>
+            <p>TestDaF, Goethe C1/C2 prep. Academic writing, complex grammar, university-level German.</p>
+            <div class="course-meta">
+              <span>16 Weeks</span>
+              <span>TestDaF Ready</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="price">$179</span>
+              <a href="#" class="btn btn-primary">Enroll</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Prep Section -->
+  <section id="test-prep" style="background: var(--bg);">
+    <div class="container">
+      <h2 class="section-title">Official Test Preparation</h2>
+      <p class="section-subtitle">We prepare you for the exact format of official exams</p>
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-body">
+            <h3>🎯 HSK Mock Exams</h3>
+            <p>Full HSK 1-6 mock tests with official scoring. Weekly test, instant feedback, weak-area coaching.</p>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-body">
+            <h3>🎯 IELTS Speaking Club</h3>
+            <p>Daily 1-on-1 speaking practice with certified examiners. Band score feedback after each session.</p>
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-body">
+            <h3>🎯 TestDaF Writing Lab</h3>
+            <p>Essay correction by C2-level teachers. Academic German writing structure for TestDaF 4x4.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instructors -->
+  <section id="instructors" class="instructors">
+    <div class="container">
+      <h2 class="section-title">Meet Your Language Coaches</h2>
+      <p class="section-subtitle">Native & C2-level certified teachers</p>
+      <div class="instructors-grid">
+        
+        <div class="instructor-card">
+          <div class="avatar">Li</div>
+          <h3>Prof. Li Wei</h3>
+          <p class="lang-specialty">🇨🇳 Chinese - HSK Examiner</p>
+          <p style="color: var(--muted); font-size: 0.9rem;">10+ years, Beijing Language Univ</p>
+        </div>
+
+        <div class="instructor-card">
+          <div class="avatar">EM</div>
+          <h3>Emma Miller</h3>
+          <p class="lang-specialty">🇬🇧 English - IELTS Band 9</p>
+          <p style="color: var(--muted); font-size: 0.9rem;">Certified IELTS/TOEFL Trainer</p>
+        </div>
+
+        <div class="instructor-card">
+          <div class="avatar">HS</div>
+          <h3>Hans Schmidt</h3>
+          <p class="lang-specialty">🇩🇪 German - Goethe C2</p>
+          <p style="color: var(--muted); font-size: 0.9rem;">TestDaF Examiner, Berlin</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="cta">
+        <h2>Not sure of your level?</h2>
+        <p style="margin: 1rem 0 2rem;">Take our free 15-min placement test for Chinese, English, or German and get a custom study plan.</p>
+        <a href="#" class="btn btn-primary" style="background: var(--white); color: var(--primary);">Take Free Placement Test</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="about">
+    <div class="container">
+      <p>&copy; 2026 PolyglotteAcademy. All rights reserved.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.9rem;">Contact: godswillobasiarrey@gmail.com | +237 672 262 970 | Online Worldwide</p>
+    </div>
+  </footer>
+
+<script>
+  // Simple filter tab active state
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
